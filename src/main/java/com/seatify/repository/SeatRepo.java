@@ -14,6 +14,8 @@ public interface SeatRepo extends JpaRepository<Seat, Long> {
 
     List<Seat> findByVenue_Id(Long venueId);
 
+    boolean existsByVenue_Id(Long venueId);
+
     List<Seat> findByIdInAndVenue_Id(List<Long> ids, Long venueId);
 
     boolean existsByVenue_IdAndSeatNumber(Long venueId, String seatNumber);

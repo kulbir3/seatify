@@ -15,9 +15,13 @@ public interface EventRepo extends JpaRepository<Events, Long> {
 
     List<Events> findByEventDate(LocalDate date);
 
+    boolean existsByCategory_Id(Long categoryId);
+
     List<Events> findByEventDateGreaterThanEqual(LocalDate date);
 
     List<Events> findByStatus(EventStatus status);
+
+    boolean existsByVenue_Id(Long venueId);
 
     List<Events> findByNameContainingIgnoreCaseAndCategory_Id(
             String name, Long categoryId);
