@@ -87,9 +87,13 @@ public class BookingService {
             Long eventId,
             List<Long> seatIds,
             String userEmail) {
-
         if (seatIds == null || seatIds.isEmpty()) {
             throw new RuntimeException("Please select at least one seat.");
+        }
+
+        if (seatIds.size() > 4) {
+            throw new RuntimeException(
+                    "You can book a maximum of 4 tickets per booking.");
         }
 
         Set<Long> uniqueSeatIds = new HashSet<>(seatIds);

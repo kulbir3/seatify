@@ -260,6 +260,13 @@
       padding: 25px 10px;
     }
 
+    .selection-limit {
+      text-align: center;
+      color: #aeb4c5;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
     @media (max-width: 760px) {
       .booking-layout {
         grid-template-columns: 1fr;
@@ -321,9 +328,9 @@
 
       <div class="event-stage"
            th:classappend="${event.category.name == 'Concerts'} ? ' concert-stage' :
-                     (${event.category.name == 'Sports Events'} ? ' sports-stage' : ' cinema-screen')"
+                          (${event.category.name == 'Sports Events'} ? ' sports-stage' : ' cinema-screen')"
            th:text="${event.category.name == 'Concerts'} ? 'STAGE' :
-              (${event.category.name == 'Sports Events'} ? 'COURT' : 'SCREEN')">
+                    (${event.category.name == 'Sports Events'} ? 'COURT' : 'SCREEN')">
       </div>
 
       <div class="seat-map" id="seatMap">
@@ -331,8 +338,8 @@
         <div class="seat-row"
              th:each="rowName : ${#sets.toSet(seats.![rowName])}">
 
-    <span class="row-label"
-          th:text="${rowName}">A</span>
+                    <span class="row-label"
+                          th:text="${rowName}">A</span>
 
           <button type="button"
                   class="seat"
@@ -371,6 +378,10 @@
         </div>
       </div>
 
+      <p class="selection-limit">
+        Maximum 4 tickets per booking.
+      </p>
+
     </section>
 
     <!-- Booking summary -->
@@ -398,7 +409,6 @@
         <strong id="totalPrice">NPR 0.00</strong>
       </div>
 
-      <!-- This form is only a UI placeholder until booking is implemented -->
       <form id="bookingForm"
             th:action="@{/bookings/confirm}"
             method="post">
@@ -413,7 +423,7 @@
                th:name="${_csrf.parameterName}"
                th:value="${_csrf.token}">
 
-        <!-- JavaScript inserts selected seat IDs here -->
+        <!-- Selected seat IDs -->
         <div id="selectedSeatInputs"></div>
 
         <button type="submit"
@@ -437,7 +447,10 @@
 </main>
 
 <script>
+  const MAX_SEATS = 4;
+
   const seats = document.querySelectorAll(".seat:not(:disabled)");
+
   const selectedSeatsElement = document.getElementById("selectedSeats");
   const seatCountElement = document.getElementById("seatCount");
   const totalPriceElement = document.getElementById("totalPrice");
@@ -446,16 +459,32 @@
 
   const selectedSeats = new Map();
 
+  // Handle seat selection
   seats.forEach(seat => {
+
     seat.addEventListener("click", () => {
+
       const seatId = seat.dataset.seatId;
       const seatNumber = seat.dataset.seatNumber;
       const price = Number(seat.dataset.price);
 
       if (selectedSeats.has(seatId)) {
+
+        // Deselect seat
         selectedSeats.delete(seatId);
         seat.classList.remove("selected");
+
       } else {
+
+        // Enforce maximum of 4 seats
+        if (selectedSeats.size >= MAX_SEATS) {
+
+          alert("You can select a maximum of 4 seats per booking.");
+
+          return;
+        }
+
+        // Select seat
         selectedSeats.set(seatId, {
           number: seatNumber,
           price: price
@@ -466,13 +495,19 @@
 
       updateSummary();
     });
+
   });
 
+  // Update booking summary
   function updateSummary() {
+
     const selected = Array.from(selectedSeats.values());
 
     const names = selected.map(seat => seat.number);
-    const total = selected.reduce((sum, seat) => sum + seat.price, 0);
+
+    const total = selected.reduce(
+            (sum, seat) => sum + seat.price, 0
+    );
 
     selectedSeatsElement.textContent =
             names.length > 0 ? names.join(", ") : "None";
@@ -487,9 +522,12 @@
 
     continueButton.disabled = selected.length === 0;
 
+    // Clear previous hidden inputs
     selectedSeatInputs.replaceChildren();
 
+    // Add selected seat IDs to the booking form
     selectedSeats.forEach((seat, seatId) => {
+
       const input = document.createElement("input");
 
       input.type = "hidden";
@@ -497,15 +535,33 @@
       input.value = seatId;
 
       selectedSeatInputs.appendChild(input);
+
     });
+
   }
 
+  // Validate before submitting booking
   document.getElementById("bookingForm").addEventListener("submit", event => {
+
     if (selectedSeats.size === 0) {
+
       event.preventDefault();
+
       alert("Please select at least one seat.");
+
+      return;
     }
+
+    if (selectedSeats.size > MAX_SEATS) {
+
+      event.preventDefault();
+
+      alert("You can book a maximum of 4 tickets per booking.");
+
+    }
+
   });
+
 </script>
 
 </body>

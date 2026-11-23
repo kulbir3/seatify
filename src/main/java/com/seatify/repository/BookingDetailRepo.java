@@ -4,13 +4,12 @@ import com.seatify.entity.Booking;
 import com.seatify.entity.Booking.BookingStatus;
 import com.seatify.entity.BookingDetail;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.EntityGraph;
 
 import java.util.*;
 
 public interface BookingDetailRepo
         extends JpaRepository<BookingDetail, Long> {
-
-    List<BookingDetail> findByBooking_Id(Long bookingId);
 
     List<BookingDetail> findByEvent_Id(Long eventId);
 
@@ -29,4 +28,7 @@ public interface BookingDetailRepo
             Long detailId,
             Long bookingId
     );
+
+    @EntityGraph(attributePaths = {"seat", "event"})
+    List<BookingDetail> findByBooking_Id(Long bookingId);
 }

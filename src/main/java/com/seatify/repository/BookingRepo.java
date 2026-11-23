@@ -3,6 +3,7 @@ package com.seatify.repository;
 import com.seatify.entity.Booking;
 import com.seatify.entity.Booking.BookingStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.EntityGraph;
 
 import java.util.*;
 
@@ -24,4 +25,10 @@ public interface BookingRepo extends JpaRepository<Booking, Long> {
     long countByStatus(BookingStatus status);
 
     boolean existsByEvent_Id(Long eventId);
+
+    @EntityGraph(attributePaths = {"user", "event"})
+    List<Booking> findAllByOrderByBookingDateDesc();
+
+    @EntityGraph(attributePaths = {"user", "event"})
+    List<Booking> findByStatusOrderByBookingDateDesc(BookingStatus status);
 }

@@ -1,6 +1,8 @@
 package com.seatify.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,6 +21,8 @@ public class User {
     @Column(nullable = false, length = 100)
     private String name;
 
+    @NotBlank(message = "Email is required")
+    @Email(message = "Please enter a valid email address")
     @Column(nullable = false, length = 100, unique = true)
     private String email;
 

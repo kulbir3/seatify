@@ -2,51 +2,312 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name = "viewport" content = "width = device-width, initial-scale = 1.0" >
-    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Seatify</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10131c;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            padding: 22px 7%;
+            background: #171923;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff6b6b;
+        }
+
+        .home-link {
+            color: #c3c8d5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .home-link:hover {
+            color: #ff6b6b;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: #191e2b;
+            border: 1px solid #2d3447;
+            border-radius: 16px;
+            padding: 38px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .auth-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-heading h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .auth-heading p {
+            color: #aeb4c5;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #dce0eb;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            background: #10131c;
+            border: 1px solid #343b50;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #ff6b6b;
+        }
+
+        .form-group input::placeholder {
+            color: #737d91;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #aeb4c5;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .toggle-password:hover {
+            color: #ff6b6b;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .submit-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #aeb4c5;
+            font-size: 14px;
+        }
+
+        .auth-footer a {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .alert-success {
+            background: rgba(36, 199, 160, 0.12);
+            color: #24c7a0;
+            border: 1px solid rgba(36, 199, 160, 0.3);
+        }
+
+        .alert-error {
+            background: rgba(239, 83, 80, 0.12);
+            color: #ff7777;
+            border: 1px solid rgba(239, 83, 80, 0.3);
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 28px 22px;
+            }
+
+            .auth-heading h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<h1>
-    Login to seatify
-</h1>
-<p th:if = "${param.registered}" style = "color:green;"
-          Registration succcessfull! You can now login.>
-</p>
 
-<p th:if = "${param.error}" style = "color:red;"
-   Invalid email or password>
-</p>
+<header class="navbar">
+    <a th:href="@{/}" class="logo">Seat<span>ify</span></a>
+    <a th:href="@{/}" class="home-link">Back to Home</a>
+</header>
 
-<p th:if = "${param.logout}" style = "color:green;"
-   You have logged out  succcessfull!>
-</p>
-<form th:action="@{/login}" method = "post">
-    <div>
-        <label for = "email">Email</label>
-        <input type = "email"
-               id = "email"
-               name = "email"
-               required>
-    </div>
+<main class="main-container">
 
-    <br>
+    <section class="auth-card">
 
-    <div>
-        <label for = "password">Password</label>
-        <input type = "password"
-               id = "password"
-               name  = "password"
-               required>
-    </div>
+        <div class="auth-heading">
+            <h1>Welcome Back!</h1>
+            <p>Login to your Seatify account to continue.</p>
+        </div>
 
-    <br>
+        <!-- Registration success -->
+        <div th:if="${param.registered}"
+             class="alert alert-success">
+            Registration successful! You can now login.
+        </div>
 
-    <button type="submit">Login</button>
+        <!-- Login error -->
+        <div th:if="${param.error}"
+             class="alert alert-error">
+            Invalid email or password. Please try again.
+        </div>
 
-</form>
-<p>
-    Don't have an account?
-    <a th:href="@{/register}">Register</a>
-</p>
+        <!-- Logout success -->
+        <div th:if="${param.logout}"
+             class="alert alert-success">
+            You have logged out successfully.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Login to Seatify
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a th:href="@{/register}">Create Account</a>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    function togglePassword(inputId, button) {
+
+        const input = document.getElementById(inputId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            button.textContent = "Hide";
+        } else {
+            input.type = "password";
+            button.textContent = "Show";
+        }
+    }
+</script>
+
 </body>
 </html>

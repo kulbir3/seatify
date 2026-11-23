@@ -3,10 +3,12 @@ package com.seatify.service;
 import com.seatify.entity.Category;
 import com.seatify.repository.CategoryRepo;
 import com.seatify.repository.EventRepo;
+import org.atteo.evo.inflector.English;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class AdminCategoryService {
@@ -32,10 +34,13 @@ public class AdminCategoryService {
     }
 
     public void addCategory(String name, String description) {
-        validateCategory(name, null);
+
+        String normalizedName = normalizeCategoryName(name);
+
+        validateCategory(normalizedName, null);
 
         Category category = new Category();
-        category.setName(name.trim());
+        category.setName(normalizedName);
         category.setDescription(description);
 
         categoryRepo.save(category);
@@ -46,32 +51,50 @@ public class AdminCategoryService {
 
         Category category = getCategoryById(id);
 
-        validateCategory(name, id);
+        String normalizedName = normalizeCategoryName(name);
 
-        category.setName(name.trim());
+        validateCategory(normalizedName, id);
+
+        category.setName(normalizedName);
         category.setDescription(description);
 
         categoryRepo.save(category);
     }
 
-    private void validateCategory(String name, Long currentId) {
+    private String normalizeCategoryName(String name) {
 
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException(
                     "Category name is required.");
         }
 
-        if (name.trim().length() > 50) {
+        String trimmedName = name.trim();
+
+        String pluralName = English.plural(trimmedName);
+
+        return pluralName.toUpperCase(Locale.ROOT);
+    }
+
+    private void validateCategory(String name, Long currentId) {
+
+        if (name.length() > 50) {
             throw new IllegalArgumentException(
                     "Category name cannot exceed 50 characters.");
         }
 
-        categoryRepo.findByNameIgnoreCase(name.trim())
+        // Check normalized names, including categories
+        // that may have been saved before this change.
+        categoryRepo.findAll().stream()
+                .filter(existing ->
+                        currentId == null ||
+                                !existing.getId().equals(currentId))
+                .filter(existing ->
+                        normalizeCategoryName(existing.getName())
+                                .equals(name))
+                .findFirst()
                 .ifPresent(existing -> {
-                    if (!existing.getId().equals(currentId)) {
-                        throw new IllegalArgumentException(
-                                "Category already exists.");
-                    }
+                    throw new IllegalArgumentException(
+                            "Category already exists.");
                 });
     }
 
