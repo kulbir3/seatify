@@ -2,13 +2,14 @@ package com.seatify.controller;
 
 import com.seatify.service.UserService;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class AuthController {
+
     private final UserService userService;
 
     public AuthController(UserService userService) {
@@ -16,39 +17,38 @@ public class AuthController {
     }
 
     @GetMapping("/register")
-    public String showRegisterPage(){
+    public String showRegisterPage() {
         return "register";
     }
 
     @PostMapping("/register")
-    public String registerUser(
+    public String register(
             @RequestParam String name,
             @RequestParam String email,
             @RequestParam String password,
-            Model model){
-        try{
-            if(name.isBlank() || email.isBlank() || password.isBlank()){
-                model.addAttribute("error",
-                        "All field are required.");
-                return "register";
-            }
-            if(password.length()<8){
-                model.addAttribute("error","Password must contain at least 8 character.");
-                return "register";
-            }
+            RedirectAttributes redirectAttributes) {
 
-            userService.registerUser(
-                    name.trim(),
-                    email.trim().toLowerCase(),
-                    password
+        try {
+            userService.registerUser(name, email, password);
+
+            redirectAttributes.addFlashAttribute(
+                    "success",
+                    "Your account has been created successfully! Please log in to continue."
             );
-            return "redirect:/login?registered";
-        }catch (IllegalArgumentException e){
-            model.addAttribute("error",e.getMessage());
-            return "register";
-        }
 
+            return "redirect:/login";
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    e.getMessage()
+            );
+
+            return "redirect:/register";
+        }
     }
+
     @GetMapping("/login")
     public String showLoginPage() {
         return "login";

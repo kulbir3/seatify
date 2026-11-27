@@ -5,6 +5,9 @@ import com.seatify.repository.UserRepo;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.apache.commons.validator.routines.EmailValidator;
+
+import java.util.Locale;
 
 @Service
 public class UserService {
@@ -16,18 +19,53 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
     @Transactional
-    public void registerUser(String name, String email, String password){
-        if(userRepo.existsByEmail(email)) {
+    public void registerUser(String name, String email, String password) {
+
+        if (name == null || name.isBlank()) {
             throw new IllegalArgumentException(
-                    "An account with this email already exist!"
+                    "Please enter your full name."
             );
         }
-            User user = new User();
-            user.setName(name);
-            user.setEmail(email);
-            user.setPassword(passwordEncoder.encode(password));
-            user.setRole(User.Role.USER);
 
-            userRepo.save(user);
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Please enter your email address."
+            );
+        }
+
+        String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+
+        if (normalizedEmail.length() > 100 ||
+                !EmailValidator.getInstance().isValid(normalizedEmail)) {
+            throw new IllegalArgumentException(
+                    "Please enter a valid email address."
+            );
+        }
+
+        if (userRepo.existsByEmail(normalizedEmail)) {
+            throw new IllegalArgumentException(
+                    "This email is already associated with an account. Try logging in instead."
+            );
+        }
+
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Please enter a password."
+            );
+        }
+
+        if (password.length() < 8) {
+            throw new IllegalArgumentException(
+                    "Your password must contain at least 8 characters."
+            );
+        }
+
+        User user = new User();
+        user.setName(name.trim());
+        user.setEmail(normalizedEmail);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setRole(User.Role.USER);
+
+        userRepo.save(user);
     }
 }

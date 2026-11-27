@@ -10,8 +10,8 @@ import java.math.BigDecimal;
 @Table(
         name = "seats",
         uniqueConstraints = @UniqueConstraint(
-                name = "uk_seat_venue_number",
-                columnNames = {"venue_id", "seat_number"}
+                name = "uk_seat_section_row_number",
+                columnNames = {"section_id", "row_name", "seat_number"}
         )
 )
 @Getter
@@ -23,8 +23,8 @@ public class Seat {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "venue_id", nullable = false)
-    private Venue venue;
+    @JoinColumn(name = "section_id", nullable = false)
+    private SeatSection section;
 
     @Column(name = "seat_number", nullable = false, length = 10)
     private String seatNumber;
@@ -38,6 +38,12 @@ public class Seat {
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
+
+    @Column(name = "grid_row", nullable = false)
+    private Integer gridRow;
+
+    @Column(name = "grid_column", nullable = false)
+    private Integer gridColumn;
 
     public enum EventSeat {
         REGULAR,

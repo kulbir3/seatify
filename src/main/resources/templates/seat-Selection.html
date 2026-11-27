@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Seatify | Select Seats</title>
 
   <style>
@@ -21,11 +20,15 @@
     }
 
     .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       padding: 20px 6%;
       background: #171923;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border-bottom: 1px solid #2d3447;
     }
 
     .logo {
@@ -39,13 +42,21 @@
       color: #ff6b6b;
     }
 
-    .navbar a.home-link {
-      color: #ddd;
+    .home-link {
+      color: #ffffff;
       text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .home-link:hover {
+      color: #ff6b6b;
+      background: #29202a;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1250px;
       margin: 35px auto;
       padding: 0 20px;
     }
@@ -62,7 +73,7 @@
 
     .event-heading p {
       color: #aeb4c5;
-      margin-top: 6px;
+      margin-top: 7px;
     }
 
     .booking-layout {
@@ -83,52 +94,73 @@
     .event-stage {
       width: 80%;
       max-width: 450px;
-      margin: 0 auto 45px;
-      padding: 12px;
+      margin: 0 auto 40px;
+      padding: 13px;
       text-align: center;
-      color: #111827;
-      border-radius: 12px;
+      border-radius: 50% 50% 8px 8px;
+      background: #d8e3f0;
+      color: #10131c;
       font-size: 13px;
       font-weight: bold;
       letter-spacing: 4px;
-    }
-
-    .cinema-screen {
-      background: #d8e3f0;
-      border-radius: 50% 50% 8px 8px;
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.08);
     }
 
     .concert-stage {
-      background: #a78bfa;
-      color: #ffffff;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 8px;
     }
 
     .sports-stage {
-      background: #34d399;
-      color: #10231e;
+      background: #343b4e;
+      color: white;
+      border-radius: 8px;
+      border: 1px solid #ff6b6b;
     }
 
-    .seat-map {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-x: auto;
-      padding: 5px 0 20px;
+    .section-container {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #151a26;
+      border: 1px solid #2d3447;
+      border-radius: 12px;
     }
 
-    .seat-row {
+    .section-heading {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      gap: 7px;
-      min-width: max-content;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .row-label {
-      width: 20px;
-      color: #aeb4c5;
-      font-size: 13px;
-      text-align: center;
+    .section-heading h3 {
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .section-type {
+      background: #352329;
+      color: #ff8585;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .seat-scroll {
+      overflow-x: auto;
+      padding: 5px 0 15px;
+    }
+
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(20, 32px);
+      grid-auto-rows: 32px;
+      gap: 8px;
+      width: max-content;
+      margin: auto;
     }
 
     .seat {
@@ -137,28 +169,29 @@
       border: none;
       border-radius: 7px 7px 4px 4px;
       cursor: pointer;
-      background: #24c7a0;
-      color: #10231e;
-      font-size: 10px;
+      background: #ff6b6b;
+      color: white;
+      font-size: 9px;
       font-weight: bold;
-      transition: transform 0.15s, background 0.15s;
+      transition: 0.2s;
     }
 
     .seat:hover:not(:disabled) {
       transform: scale(1.12);
+      background: #ff8585;
     }
 
     .seat.selected {
       background: #ffffff;
       color: #151923;
-      outline: 2px solid #24c7a0;
+      outline: 2px solid #ff6b6b;
     }
 
     .seat.booked {
-      background: #ef5350;
-      color: white;
+      background: #505766;
+      color: #c4c8d0;
       cursor: not-allowed;
-      opacity: 0.75;
+      opacity: 0.65;
     }
 
     .seat-legend {
@@ -184,16 +217,16 @@
     }
 
     .available-box {
-      background: #24c7a0;
+      background: #ff6b6b;
     }
 
     .selected-box {
       background: white;
-      border: 2px solid #24c7a0;
+      border: 2px solid #ff6b6b;
     }
 
     .booked-box {
-      background: #ef5350;
+      background: #505766;
     }
 
     .summary-panel h2 {
@@ -223,20 +256,25 @@
     }
 
     .total-row strong {
-      color: #24c7a0;
+      color: #ff6b6b;
     }
 
     .continue-button {
       width: 100%;
       margin-top: 25px;
       padding: 13px;
-      background: #24c7a0;
-      color: #10231e;
+      background: #ff6b6b;
+      color: white;
       border: none;
       border-radius: 7px;
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .continue-button:hover:not(:disabled) {
+      background: #ff5252;
     }
 
     .continue-button:disabled {
@@ -252,6 +290,10 @@
       color: #b7c0d3;
       text-decoration: none;
       font-size: 13px;
+    }
+
+    .back-link:hover {
+      color: #ff6b6b;
     }
 
     .empty-message {
@@ -281,18 +323,8 @@
         padding: 18px 12px;
       }
 
-      .seat {
-        width: 27px;
-        height: 27px;
-        font-size: 9px;
-      }
-
-      .seat-row {
-        gap: 5px;
-      }
-
-      .screen {
-        margin-bottom: 35px;
+      .section-container {
+        padding: 15px 10px;
       }
     }
   </style>
@@ -316,48 +348,56 @@
       <span th:text="${event.venue.city}">City</span>
     </p>
 
-    <p>
-      Select your preferred seats below.
-    </p>
+    <p>Select your preferred seats below.</p>
   </section>
 
   <div class="booking-layout">
 
-    <!-- Seat selection -->
     <section class="seat-panel">
 
       <div class="event-stage"
            th:classappend="${event.category.name == 'Concerts'} ? ' concert-stage' :
-                          (${event.category.name == 'Sports Events'} ? ' sports-stage' : ' cinema-screen')"
+                    (${event.category.name == 'Sports Events'} ? ' sports-stage' : '')"
            th:text="${event.category.name == 'Concerts'} ? 'STAGE' :
                     (${event.category.name == 'Sports Events'} ? 'COURT' : 'SCREEN')">
+        SCREEN
       </div>
 
-      <div class="seat-map" id="seatMap">
+      <div th:if="${#maps.isEmpty(seatsBySection)}"
+           class="empty-message">
+        No seats are configured for this venue yet.
+      </div>
 
-        <div class="seat-row"
-             th:each="rowName : ${#sets.toSet(seats.![rowName])}">
+      <div th:each="sectionEntry : ${seatsBySection}"
+           class="section-container">
 
-                    <span class="row-label"
-                          th:text="${rowName}">A</span>
+        <div class="section-heading">
+          <h3 th:text="${sectionEntry.key.name}">Main Section</h3>
 
-          <button type="button"
-                  class="seat"
-                  th:each="seat : ${seats.?[rowName == #vars.rowName]}"
-                  th:classappend="${bookedSeatIds.contains(seat.id)} ? ' booked' : ''"
-                  th:disabled="${bookedSeatIds.contains(seat.id)}"
-                  th:data-seat-id="${seat.id}"
-                  th:data-seat-number="${seat.rowName + seat.seatNumber}"
-                  th:data-price="${seat.price}"
-                  th:text="${seat.rowName + seat.seatNumber}">
-          </button>
-
+          <span class="section-type"
+                th:text="${sectionEntry.key.sectionType}">
+                        GENERAL
+                    </span>
         </div>
 
-        <p class="empty-message"
-           th:if="${#lists.isEmpty(seats)}">
-          No seats are configured for this venue yet.
-        </p>
+        <div class="seat-scroll">
+          <div class="seat-grid">
+
+            <button type="button"
+                    class="seat"
+                    th:each="seat : ${sectionEntry.value}"
+                    th:classappend="${bookedSeatIds.contains(seat.id)} ? ' booked' : ''"
+                    th:disabled="${bookedSeatIds.contains(seat.id)}"
+                    th:data-seat-id="${seat.id}"
+                    th:data-seat-number="${seat.seatNumber}"
+                    th:data-price="${seat.price}"
+                    th:style="'grid-row: ' + ${seat.gridRow} + '; grid-column: ' + ${seat.gridColumn}"
+                    th:text="${seat.seatNumber}">
+              A1
+            </button>
+
+          </div>
+        </div>
 
       </div>
 
@@ -384,7 +424,6 @@
 
     </section>
 
-    <!-- Booking summary -->
     <aside class="summary-panel">
 
       <h2>Booking Summary</h2>
@@ -413,17 +452,14 @@
             th:action="@{/bookings/confirm}"
             method="post">
 
-        <!-- Event ID -->
         <input type="hidden"
                name="eventId"
                th:value="${event.id}">
 
-        <!-- Spring Security CSRF token -->
         <input type="hidden"
                th:name="${_csrf.parameterName}"
                th:value="${_csrf.token}">
 
-        <!-- Selected seat IDs -->
         <div id="selectedSeatInputs"></div>
 
         <button type="submit"
@@ -459,7 +495,6 @@
 
   const selectedSeats = new Map();
 
-  // Handle seat selection
   seats.forEach(seat => {
 
     seat.addEventListener("click", () => {
@@ -470,21 +505,16 @@
 
       if (selectedSeats.has(seatId)) {
 
-        // Deselect seat
         selectedSeats.delete(seatId);
         seat.classList.remove("selected");
 
       } else {
 
-        // Enforce maximum of 4 seats
         if (selectedSeats.size >= MAX_SEATS) {
-
           alert("You can select a maximum of 4 seats per booking.");
-
           return;
         }
 
-        // Select seat
         selectedSeats.set(seatId, {
           number: seatNumber,
           price: price
@@ -498,7 +528,6 @@
 
   });
 
-  // Update booking summary
   function updateSummary() {
 
     const selected = Array.from(selectedSeats.values());
@@ -522,10 +551,8 @@
 
     continueButton.disabled = selected.length === 0;
 
-    // Clear previous hidden inputs
     selectedSeatInputs.replaceChildren();
 
-    // Add selected seat IDs to the booking form
     selectedSeats.forEach((seat, seatId) => {
 
       const input = document.createElement("input");
@@ -540,28 +567,16 @@
 
   }
 
-  // Validate before submitting booking
   document.getElementById("bookingForm").addEventListener("submit", event => {
 
-    if (selectedSeats.size === 0) {
+    if (selectedSeats.size === 0 || selectedSeats.size > MAX_SEATS) {
 
       event.preventDefault();
 
-      alert("Please select at least one seat.");
-
-      return;
-    }
-
-    if (selectedSeats.size > MAX_SEATS) {
-
-      event.preventDefault();
-
-      alert("You can book a maximum of 4 tickets per booking.");
-
+      alert("Please select between 1 and 4 seats.");
     }
 
   });
-
 </script>
 
 </body>

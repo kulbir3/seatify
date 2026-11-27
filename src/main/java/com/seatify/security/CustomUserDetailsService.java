@@ -8,6 +8,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
+
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
@@ -21,10 +23,12 @@ public class CustomUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String email)
             throws UsernameNotFoundException {
 
-        User user = userRepo.findByEmail(email)
+        String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+
+        User user = userRepo.findByEmail(normalizedEmail)
                 .orElseThrow(() ->
                         new UsernameNotFoundException(
-                                "No account found with email: " + email
+                                "Invalid email or password."
                         )
                 );
 

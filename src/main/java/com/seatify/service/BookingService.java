@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.Set;
@@ -103,6 +104,12 @@ public class BookingService {
         }
 
         Events event = getEventById(eventId);
+
+        if (event.getEventDate().isBefore(LocalDate.now())) {
+            throw new IllegalStateException(
+                    "This event has already expired. You cannot book it."
+            );
+        }
 
         User user = userRepo.findByEmail(userEmail)
                 .orElseThrow(() ->

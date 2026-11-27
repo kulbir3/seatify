@@ -73,7 +73,7 @@ public class AdminVenueService {
                     "Cannot delete this venue because events are assigned to it.");
         }
 
-        if (seatRepo.existsByVenue_Id(id)) {
+        if (seatRepo.existsBySection_Venue_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete this venue because it has seats.");
         }

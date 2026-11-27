@@ -82,8 +82,6 @@ public class AdminCategoryService {
                     "Category name cannot exceed 50 characters.");
         }
 
-        // Check normalized names, including categories
-        // that may have been saved before this change.
         categoryRepo.findAll().stream()
                 .filter(existing ->
                         currentId == null ||

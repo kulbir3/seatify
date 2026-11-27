@@ -31,4 +31,6 @@ public interface BookingDetailRepo
 
     @EntityGraph(attributePaths = {"seat", "event"})
     List<BookingDetail> findByBooking_Id(Long bookingId);
+
+    boolean existsBySeat_Id(Long seatId);
 }

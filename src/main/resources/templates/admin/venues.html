@@ -45,6 +45,11 @@
           Edit
         </a>
 
+        <a th:href="@{/admin/venues/{id}/seats(id=${venue.id})}"
+           class="btn btn-sm btn-info">
+          Manage Seats
+        </a>
+
         <form th:action="@{/admin/venues/delete/{id}(id=${venue.id})}"
               method="post" class="d-inline">
 

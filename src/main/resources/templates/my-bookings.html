@@ -11,311 +11,494 @@
         rel="stylesheet">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      background: #f5f7fb;
+      background: #10131c;
       font-family: Arial, sans-serif;
-      color: #252b42;
+      color: #ffffff;
+      min-height: 100vh;
     }
 
     .navbar {
-      background: #171c35;
+      background: #171923;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #2d3447;
     }
 
     .navbar-brand {
-      color: white;
-      font-size: 24px;
+      color: #ffffff;
+      font-size: 26px;
       font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .navbar-brand span {
+      color: #ff6b6b;
     }
 
     .navbar-brand:hover {
-      color: #dce3ff;
+      color: #ffffff;
+    }
+
+    .navbar-toggler {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    .nav-link {
+      color: #dddddd;
+      padding: 9px 16px;
+      margin: 0 3px;
+      border-radius: 6px;
+      transition: 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .logout-btn {
+      background: #ff6b6b;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      transition: 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #ff5252;
     }
 
     .page-title {
       font-weight: 700;
+      color: #ffffff;
+    }
+
+    .page-description {
+      color: #aeb4c5;
     }
 
     .booking-card {
-      background: white;
-      border: none;
+      background: #191e2b;
+      border: 1px solid #2d3447;
       border-radius: 14px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-      transition: transform 0.2s;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
     .booking-card:hover {
       transform: translateY(-3px);
+      border-color: #ff6b6b;
     }
 
     .booking-id {
-      color: #727990;
+      color: #929bb0;
       font-size: 14px;
+    }
+
+    .booking-section {
+      height: 100%;
+    }
+
+    .booking-section h4,
+    .booking-section h6 {
+      color: #ffffff;
+    }
+
+    .booking-info {
+      color: #aeb4c5;
     }
 
     .seat-badge {
       display: inline-block;
-      background: #eef1ff;
-      color: #343d82;
-      padding: 5px 10px;
+      background: rgba(255, 107, 107, 0.12);
+      color: #ff6b6b;
+      padding: 7px 12px;
       border-radius: 6px;
-      margin: 3px;
       font-size: 13px;
+      font-weight: 600;
     }
 
     .status {
       display: inline-block;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: bold;
     }
 
     .status-confirmed {
-      background: #d8f5e5;
-      color: #167548;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
     }
 
     .status-cancelled {
-      background: #ffe0e0;
-      color: #b42318;
+      background: rgba(255, 107, 107, 0.15);
+      color: #ff6b6b;
     }
 
     .total-price {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: bold;
-      color: #242b52;
-    }
-
-    .empty-state {
-      background: white;
-      border-radius: 14px;
-      padding: 55px 20px;
-      text-align: center;
+      color: #ff6b6b;
     }
 
     .view-button {
-      background: #343d82;
-      color: white;
+      background: #ff6b6b;
+      color: #ffffff;
       border-radius: 8px;
       padding: 9px 16px;
       text-decoration: none;
       display: inline-block;
       border: none;
+      transition: background 0.3s ease;
     }
 
     .view-button:hover {
-      background: #252d68;
-      color: white;
-    }
-
-    .seat-empty {
-      color: #727990;
-      font-size: 14px;
+      background: #ff5252;
+      color: #ffffff;
     }
 
     .cancel-button {
       border-radius: 8px;
       padding: 9px 16px;
+      border-color: #ff6b6b;
+      color: #ff6b6b;
+      transition: 0.3s ease;
+    }
+
+    .cancel-button:hover {
+      background: #ff6b6b;
+      border-color: #ff6b6b;
+      color: #ffffff;
+    }
+
+    .seat-empty {
+      color: #929bb0;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      background: #191e2b;
+      border: 1px solid #2d3447;
+      border-radius: 14px;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      color: #ffffff;
+    }
+
+    .empty-state p {
+      color: #aeb4c5;
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      color: #ff6b6b;
+      margin-bottom: 15px;
+    }
+
+    .alert-success {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid #267d50;
+      color: #4ade80;
+    }
+
+    .alert-danger {
+      background: rgba(255, 107, 107, 0.12);
+      border: 1px solid #a83f48;
+      color: #ff8585;
+    }
+
+    .btn-close {
+      filter: invert(1);
+    }
+
+    footer {
+      margin-top: 30px;
+      background: #171923;
+      border-top: 1px solid #2d3447;
+      color: #aeb4c5;
+    }
+
+    footer span {
+      color: #ff6b6b;
+    }
+
+    @media (max-width: 991px) {
+      .booking-section {
+        padding-bottom: 15px;
+        border-bottom: 1px solid #343b50;
+      }
+
+      .booking-actions {
+        justify-content: flex-start !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .booking-card {
+        padding: 20px !important;
+      }
+
+      .page-title {
+        font-size: 26px;
+      }
+
+      .booking-actions {
+        justify-content: flex-start !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<!-- Navigation -->
 <nav class="navbar navbar-expand-lg">
   <div class="container">
-    <a class="navbar-brand" th:href="@{/}">Seatify</a>
 
-    <div class="ms-auto d-flex gap-3 align-items-center">
-      <a th:href="@{/}"
-         class="text-white text-decoration-none">
-        Home
-      </a>
+    <a class="navbar-brand" th:href="@{/}">
+      Seat<span>ify</span>
+    </a>
 
-      <a th:href="@{/my-bookings}"
-         class="text-white text-decoration-none">
-        My Bookings
-      </a>
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
 
-      <form th:action="@{/logout}" method="post" class="m-0">
-        <input type="hidden"
-               th:name="${_csrf.parameterName}"
-               th:value="${_csrf.token}">
+      <span class="navbar-toggler-icon"></span>
 
-        <button type="submit" class="btn btn-outline-light btn-sm">
-          Logout
-        </button>
-      </form>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+
+      <div class="ms-auto d-flex flex-column flex-lg-row gap-3 align-items-lg-center mt-3 mt-lg-0">
+
+        <a th:href="@{/}" class="nav-link">
+          Home
+        </a>
+
+        <a th:href="@{/my-bookings}"
+           class="nav-link active"
+           aria-current="page">
+          My Bookings
+        </a>
+
+        <form th:action="@{/logout}" method="post" class="m-0">
+
+          <input type="hidden"
+                 th:name="${_csrf.parameterName}"
+                 th:value="${_csrf.token}">
+
+          <button type="submit" class="logout-btn">
+            Logout
+          </button>
+
+        </form>
+
+      </div>
+
     </div>
   </div>
 </nav>
 
-<!-- Main content -->
 <main class="container py-5">
 
   <div class="mb-4">
-    <h1 class="page-title">My Bookings</h1>
-    <p class="text-secondary">
+
+    <h1 class="page-title">
+      My Bookings
+    </h1>
+
+    <p class="page-description">
       View your tickets and booking history.
     </p>
+
   </div>
 
-  <!-- Success and error messages -->
   <div th:if="${successMessage}"
        class="alert alert-success alert-dismissible fade show"
        role="alert">
+
     <span th:text="${successMessage}"></span>
+
     <button type="button"
             class="btn-close"
             data-bs-dismiss="alert"
-            aria-label="Close"></button>
+            aria-label="Close">
+    </button>
+
   </div>
 
   <div th:if="${errorMessage}"
        class="alert alert-danger alert-dismissible fade show"
        role="alert">
+
     <span th:text="${errorMessage}"></span>
+
     <button type="button"
             class="btn-close"
             data-bs-dismiss="alert"
-            aria-label="Close"></button>
+            aria-label="Close">
+    </button>
+
   </div>
 
-  <!-- Booking list -->
   <div th:if="${bookings != null and !bookings.isEmpty()}">
 
     <div class="row g-4">
 
-      <div class="col-12" th:each="booking : ${bookings}">
+      <div class="col-12"
+           th:each="booking : ${bookings}">
 
         <div class="booking-card p-4">
 
-          <div class="row align-items-center g-4">
+          <div class="row g-4 align-items-center">
 
-            <!-- Event and booking information -->
             <div class="col-lg-4">
 
-              <h4 class="fw-bold mb-2"
-                  th:text="${booking.event.name}">
-                Event Name
-              </h4>
+              <div class="booking-section">
 
-              <p class="booking-id mb-2">
-                Booking ID:
-                <span th:text="${booking.id}"></span>
-              </p>
+                <h4 class="fw-bold mb-2"
+                    th:text="${booking.event.name}">
+                  Event Name
+                </h4>
 
-              <p class="text-secondary mb-2">
-                Booked on:
-                <span th:text="${booking.bookingDate != null
-                                    ? #temporals.format(booking.bookingDate, 'dd MMM yyyy, hh:mm a')
-                                    : 'Date unavailable'}">
-                                    Date unavailable
-                                </span>
-              </p>
-
-              <span class="status"
-                    th:classappend="${booking.status.name() == 'CONFIRMED'}
-                                      ? ' status-confirmed'
-                                      : ' status-cancelled'"
-                    th:text="${booking.status}">
-                                CONFIRMED
-                            </span>
-
-            </div>
-
-            <!-- Selected seats -->
-            <div class="col-lg-4">
-
-              <h6 class="fw-bold mb-2">Selected Seats</h6>
-
-              <div th:with="details=${bookingDetailsMap[booking.id]}">
-
-                <div th:if="${details != null and !details.isEmpty()}">
-
-                  <div th:each="detail : ${details}"
-                       class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-
-                <span class="seat-badge"
-                      th:text="${detail.seat.rowName + detail.seat.seatNumber}">
-                    A1
-                </span>
-
-                    <!-- Cancel individual seat -->
-                    <form th:if="${booking.status.name() == 'CONFIRMED'}"
-                          th:action="@{/bookings/{bookingId}/cancel-seat/{detailId}(
-                          bookingId=${booking.id},
-                          detailId=${detail.id})}"
-                          method="post"
-                          class="m-0"
-                          onsubmit="return confirm('Cancel this seat?');">
-
-                      <input type="hidden"
-                             th:name="${_csrf.parameterName}"
-                             th:value="${_csrf.token}">
-
-                      <button type="submit"
-                              class="btn btn-sm btn-outline-danger">
-                        Cancel Seat
-                      </button>
-
-                    </form>
-
-                  </div>
-
-                </div>
-
-                <p class="seat-empty"
-                   th:if="${details == null or details.isEmpty()}">
-                  No active seats in this booking.
+                <p class="booking-id mb-2">
+                  Booking ID:
+                  <strong th:text="${booking.id}"></strong>
                 </p>
+
+                <p class="booking-info mb-3">
+                  Booked on:
+
+                  <span th:text="${booking.bookingDate != null
+                                        ? #temporals.format(booking.bookingDate, 'dd MMM yyyy, hh:mm a')
+                                        : 'Date unavailable'}">
+                                        Date unavailable
+                                    </span>
+                </p>
+
+                <span class="status"
+                      th:classappend="${booking.status.name() == 'CONFIRMED'}
+                                          ? ' status-confirmed'
+                                          : ' status-cancelled'"
+                      th:text="${booking.status}">
+                                    CONFIRMED
+                                </span>
 
               </div>
 
             </div>
 
-            <!-- Total and actions -->
-            <div class="col-lg-4 text-lg-end">
+            <div class="col-lg-4">
 
-              <p class="text-secondary mb-1">
-                Total Amount
-              </p>
+              <div class="booking-section">
 
-              <p class="total-price mb-3">
-                NPR
-                <span th:text="${#numbers.formatDecimal(
-                                    booking.totalAmount, 1, 2)}">
-                                    0.00
-                                </span>
-              </p>
+                <h6 class="fw-bold mb-3">
+                  Selected Seats
+                </h6>
 
-              <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                <div th:with="details=${bookingDetailsMap[booking.id]}">
 
-                <!-- View booking details -->
-                <a th:href="@{/bookings/{bookingId}/confirmation(
-                                        bookingId=${booking.id})}"
-                   class="view-button">
-                  View Details
-                </a>
+                  <div th:if="${details != null and !details.isEmpty()}">
 
-                <!-- Cancel confirmed booking -->
-                <form th:if="${booking.status.name() == 'CONFIRMED'}"
-                      th:action="@{/bookings/{id}/cancel(id=${booking.id})}"
-                      method="post"
-                      class="m-0"
-                      onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                    <div th:each="detail : ${details}"
+                         class="d-flex align-items-center gap-2 mb-3 flex-wrap">
 
-                  <input type="hidden"
-                         th:name="${_csrf.parameterName}"
-                         th:value="${_csrf.token}">
+                                            <span class="seat-badge"
+                                                  th:text="${detail.seat.rowName + detail.seat.seatNumber}">
+                                                A1
+                                            </span>
 
-                  <button type="submit"
-                          class="btn btn-outline-danger cancel-button">
-                    Cancel Booking
-                  </button>
+                      <form th:if="${booking.status.name() == 'CONFIRMED'}"
+                            th:action="@{/bookings/{bookingId}/cancel-seat/{detailId}(bookingId=${booking.id}, detailId=${detail.id})}"
+                            method="post"
+                            class="m-0"
+                            onsubmit="return confirm('Are you sure you want to cancel this seat?');">
 
-                </form>
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}">
+
+                        <button type="submit"
+                                class="btn btn-sm cancel-button">
+                          Cancel Seat
+                        </button>
+
+                      </form>
+
+                    </div>
+
+                  </div>
+
+                  <p class="seat-empty"
+                     th:if="${details == null or details.isEmpty()}">
+                    No active seats in this booking.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+              <div class="booking-section text-lg-end">
+
+                <p class="booking-info mb-1">
+                  Total Amount
+                </p>
+
+                <p class="total-price mb-3">
+                  NPR
+                  <span th:text="${#numbers.formatDecimal(booking.totalAmount, 1, 2)}">
+                                        0.00
+                                    </span>
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 justify-content-lg-end booking-actions">
+
+                  <a th:href="@{/bookings/{bookingId}/confirmation(bookingId=${booking.id})}"
+                     class="view-button">
+                    View Details
+                  </a>
+
+                  <form th:if="${booking.status.name() == 'CONFIRMED'}"
+                        th:action="@{/bookings/{id}/cancel(id=${booking.id})}"
+                        method="post"
+                        class="m-0"
+                        onsubmit="return confirm('Are you sure you want to cancel this entire booking? This action cannot be undone.');">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button type="submit"
+                            class="btn cancel-button">
+                      Cancel Booking
+                    </button>
+
+                  </form>
+
+                </div>
 
               </div>
 
@@ -331,14 +514,20 @@
 
   </div>
 
-  <!-- Empty state -->
   <div th:if="${bookings == null or bookings.isEmpty()}"
        class="empty-state shadow-sm">
 
-    <h3 class="fw-bold mb-3">No bookings yet</h3>
+    <div class="empty-icon">
+      &#127915;
+    </div>
 
-    <p class="text-secondary mb-4">
-      You haven't booked any seats yet. Explore events and book your seats!
+    <h3 class="fw-bold mb-3">
+      No bookings yet
+    </h3>
+
+    <p class="mb-4">
+      You haven't made any bookings yet.
+      Explore available events and book your seats!
     </p>
 
     <a th:href="@{/}" class="view-button">
@@ -349,8 +538,12 @@
 
 </main>
 
-<footer class="text-center text-secondary py-4">
-  <small>&copy; 2026 Seatify. All rights reserved.</small>
+<footer class="text-center py-4">
+
+  <small>
+    &copy; 2026 Seat<span>ify</span>. All rights reserved.
+  </small>
+
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

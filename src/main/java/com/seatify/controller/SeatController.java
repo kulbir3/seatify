@@ -12,11 +12,16 @@ import org.springframework.stereotype.Controller;
 
 @Controller
 public class SeatController {
+
     private final SeatService seatService;
     private final BookingService bookingService;
     private final EventService eventService;
 
-    public SeatController(SeatService seatService, BookingService bookingService, EventService eventService) {
+    public SeatController(
+            SeatService seatService,
+            BookingService bookingService,
+            EventService eventService) {
+
         this.seatService = seatService;
         this.bookingService = bookingService;
         this.eventService = eventService;
@@ -35,10 +40,13 @@ public class SeatController {
 
         Long venueId = event.getVenue().getId();
 
-        var seats = seatService.getSeatsByVenueId(venueId);
-
         model.addAttribute("event", event);
-        model.addAttribute("seats", seats);
+
+        model.addAttribute(
+                "seatsBySection",
+                seatService.getSeatsGroupedBySection(venueId)
+        );
+
         model.addAttribute(
                 "bookedSeatIds",
                 bookingService.getBookedSeatIds(eventId)
