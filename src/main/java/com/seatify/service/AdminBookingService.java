@@ -6,6 +6,8 @@ import com.seatify.entity.BookingDetail;
 import com.seatify.repository.BookingRepo;
 import com.seatify.repository.BookingDetailRepo;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,12 +27,14 @@ public class AdminBookingService {
         this.bookingDetailRepo = bookingDetailRepo;
     }
 
-    public List<Booking> getAllBookings() {
-        return bookingRepo.findAllByOrderByBookingDateDesc();
+    public Page<Booking> getAllBookings(Pageable pageable) {
+        return bookingRepo.findAllByOrderByBookingDateDesc(pageable);
     }
 
-    public List<Booking> getBookingsByStatus(BookingStatus status) {
-        return bookingRepo.findByStatusOrderByBookingDateDesc(status);
+    public Page<Booking> getBookingsByStatus(
+            BookingStatus status,
+            Pageable pageable) {
+        return bookingRepo.findByStatusOrderByBookingDateDesc(status, pageable);
     }
 
     public Booking getBookingById(Long id) {

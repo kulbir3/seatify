@@ -49,7 +49,7 @@ public class Events {
     @Column(nullable = false)
     private EventStatus status = EventStatus.UPCOMING;
 
-    @Column(name = "image_url", length = 500)
+    @Column(name = "image_url", columnDefinition = "LONGTEXT")
     private String imageUrl;
 
     @Column(name = "created_at", insertable = false, updatable = false)

@@ -10,43 +10,156 @@
         rel="stylesheet">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      background: #f5f6fa;
+      background: #10131c;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
     }
 
     .sidebar {
       min-height: 100vh;
-      background: #212529;
+      background: #171923;
+      border-right: 1px solid #2d3447;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 35px;
+    }
+
+    .brand span {
+      color: #ff6b6b;
+    }
+
+    .sidebar-title {
+      color: #929bb0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 22px 0 12px;
+      padding-left: 12px;
     }
 
     .sidebar a {
       display: block;
-      color: #ced4da;
+      color: #aeb4c5;
       text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 6px;
-      margin-bottom: 5px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      transition: 0.2s;
+      font-size: 14px;
     }
 
     .sidebar a:hover,
     .sidebar a.active {
-      background: #343a40;
-      color: white;
+      background: rgba(255, 107, 107, 0.12);
+      color: #ff6b6b;
+    }
+
+    .main-content {
+      padding: 35px;
+    }
+
+    .page-title {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .page-description {
+      color: #929bb0;
     }
 
     .stat-card {
-      border: none;
+      background: #191e2b;
+      border: 1px solid #2d3447;
       border-radius: 12px;
-      transition: transform 0.2s;
+      transition: 0.2s;
+      height: 100%;
     }
 
     .stat-card:hover {
       transform: translateY(-4px);
+      border-color: #ff6b6b;
+    }
+
+    .stat-card .card-body {
+      padding: 25px;
+    }
+
+    .stat-label {
+      color: #aeb4c5;
+      font-size: 14px;
+      margin-bottom: 15px;
     }
 
     .stat-number {
-      font-size: 30px;
+      font-size: 34px;
       font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(255, 107, 107, 0.12);
+      color: #ff6b6b;
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+
+    .stat-number.red {
+      color: #ff6b6b;
+    }
+
+    .stat-number.green {
+      color: #45c49a;
+    }
+
+    .stat-number.orange {
+      color: #ffad60;
+    }
+
+    .sidebar-divider {
+      border-color: #2d3447;
+      margin: 20px 0;
+    }
+
+    .logout-btn {
+      border: 1px solid #ff6b6b;
+      color: #ff6b6b;
+      border-radius: 8px;
+      padding: 10px;
+      transition: 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #ff6b6b;
+      color: #ffffff;
+    }
+
+    .visit-link {
+      margin-top: 10px;
+    }
+
+    @media (max-width: 767px) {
+      .sidebar {
+        min-height: auto;
+      }
+
+      .main-content {
+        padding: 22px 15px;
+      }
     }
   </style>
 </head>
@@ -56,91 +169,95 @@
 <div class="container-fluid">
   <div class="row">
 
-    <!-- Sidebar -->
     <div class="col-md-2 sidebar p-3">
 
-      <h4 class="text-white mb-4">Seatify Admin</h4>
+      <h4 class="brand">Seat<span>ify</span></h4>
+
+      <div class="sidebar-title">Main Menu</div>
 
       <a href="/admin" class="active">Dashboard</a>
       <a th:href="@{/admin/events/add}">Add Event</a>
+
+      <div class="sidebar-title">Management</div>
       <a href="/admin/events">Manage Events</a>
       <a href="/admin/categories">Manage Categories</a>
       <a th:href="@{/admin/venues}">Manage Venues</a>
       <a href="/admin/bookings">Manage Bookings</a>
+      <a href="/admin/users">Manage Users</a>
 
-      <hr class="text-secondary">
+      <hr class="sidebar-divider">
 
-      <a href="/">Visit Website</a>
+      <a href="/" class="visit-link">Visit Website</a>
 
       <form th:action="@{/logout}" method="post">
-        <button type="submit"
-                class="btn btn-outline-light w-100 mt-3">
+        <button type="submit" class="btn logout-btn w-100 mt-3">
           Logout
         </button>
       </form>
 
     </div>
 
-    <!-- Main Content -->
-    <div class="col-md-10 p-4">
+    <div class="col-md-10 main-content">
 
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <h2>Dashboard</h2>
-          <p class="text-muted mb-0">
-            Welcome to the Seatify administration panel.
-          </p>
-        </div>
+      <div class="mb-5">
+        <h2 class="page-title">Dashboard</h2>
+        <p class="page-description mb-0">
+          Welcome to the Seatify administration panel.
+        </p>
       </div>
 
-      <!-- Statistics -->
       <div class="row g-4">
 
         <div class="col-md-4">
-          <div class="card stat-card shadow-sm">
+          <div class="card stat-card">
             <div class="card-body">
-              <h6 class="text-muted">Total Events</h6>
-              <div class="stat-number text-primary"
+              <div class="stat-icon">▣</div>
+              <h6 class="stat-label">Total Events</h6>
+              <div class="stat-number red"
                    th:text="${totalEvents}">0</div>
             </div>
           </div>
         </div>
 
         <div class="col-md-4">
-          <div class="card stat-card shadow-sm">
+          <div class="card stat-card">
             <div class="card-body">
-              <h6 class="text-muted">Registered Accounts</h6>
-              <div class="stat-number text-success"
+              <div class="stat-icon">♙</div>
+              <h6 class="stat-label">Registered Accounts</h6>
+              <div class="stat-number"
                    th:text="${totalUsers}">0</div>
             </div>
           </div>
         </div>
 
         <div class="col-md-4">
-          <div class="card stat-card shadow-sm">
+          <div class="card stat-card">
             <div class="card-body">
-              <h6 class="text-muted">Total Bookings</h6>
-              <div class="stat-number text-dark"
+              <div class="stat-icon">▤</div>
+              <h6 class="stat-label">Total Bookings</h6>
+              <div class="stat-number"
                    th:text="${totalBookings}">0</div>
             </div>
           </div>
         </div>
 
         <div class="col-md-6">
-          <div class="card stat-card shadow-sm">
+          <div class="card stat-card">
             <div class="card-body">
-              <h6 class="text-muted">Confirmed Bookings</h6>
-              <div class="stat-number text-success"
+              <div class="stat-icon">✓</div>
+              <h6 class="stat-label">Confirmed Bookings</h6>
+              <div class="stat-number green"
                    th:text="${confirmedBookings}">0</div>
             </div>
           </div>
         </div>
 
         <div class="col-md-6">
-          <div class="card stat-card shadow-sm">
+          <div class="card stat-card">
             <div class="card-body">
-              <h6 class="text-muted">Cancelled Bookings</h6>
-              <div class="stat-number text-danger"
+              <div class="stat-icon">✕</div>
+              <h6 class="stat-label">Cancelled Bookings</h6>
+              <div class="stat-number orange"
                    th:text="${cancelledBookings}">0</div>
             </div>
           </div>

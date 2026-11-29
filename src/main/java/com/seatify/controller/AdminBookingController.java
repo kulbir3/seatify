@@ -1,9 +1,12 @@
 package com.seatify.controller;
 
-import com.seatify.entity.Booking;
 import com.seatify.entity.Booking.BookingStatus;
 import com.seatify.service.AdminBookingService;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -22,26 +25,55 @@ public class AdminBookingController {
     @GetMapping
     public String showBookings(
             @RequestParam(required = false) String status,
+            @RequestParam(defaultValue = "0") int page,
             Model model) {
 
-        if (status == null || status.isBlank()) {
-            model.addAttribute("bookings",
-                    bookingService.getAllBookings());
-        } else {
+        int pageSize = 10;
+
+        if (page < 0) {
+            page = 0;
+        }
+
+        BookingStatus bookingStatus = null;
+
+        if (status != null && !status.isBlank()) {
             try {
-                BookingStatus bookingStatus =
-                        BookingStatus.valueOf(status.toUpperCase());
-
-                model.addAttribute("bookings",
-                        bookingService.getBookingsByStatus(bookingStatus));
-
+                bookingStatus = BookingStatus.valueOf(status.toUpperCase());
             } catch (IllegalArgumentException e) {
                 model.addAttribute("error", "Invalid booking status.");
-                model.addAttribute("bookings",
-                        bookingService.getAllBookings());
+                status = null;
             }
         }
 
+        Pageable pageable = PageRequest.of(
+                page,
+                pageSize,
+                Sort.by("bookingDate").descending()
+        );
+
+        Page<com.seatify.entity.Booking> bookingPage;
+
+        if (bookingStatus == null) {
+            bookingPage = bookingService.getAllBookings(pageable);
+        } else {
+            bookingPage = bookingService.getBookingsByStatus(
+                    bookingStatus, pageable);
+        }
+
+        if (bookingPage.getTotalPages() > 0 &&
+                page >= bookingPage.getTotalPages()) {
+
+            return "redirect:/admin/bookings?page="
+                    + (bookingPage.getTotalPages() - 1)
+                    + (status == null || status.isBlank()
+                    ? ""
+                    : "&status=" + status);
+        }
+
+        model.addAttribute("bookings", bookingPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", bookingPage.getTotalPages());
+        model.addAttribute("totalItems", bookingPage.getTotalElements());
         model.addAttribute("selectedStatus", status);
 
         return "admin/bookings";

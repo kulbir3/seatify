@@ -51,6 +51,16 @@ public class AdminSeatLayoutService {
 
         Venue venue = getVenue(venueId);
 
+        long existingSeats = seatRepo.countBySection_Venue_Id(venueId);
+
+        if (existingSeats + totalSeats > venue.getCapacity()) {
+            throw new IllegalArgumentException(
+                    "Cannot add seats. Maximum venue capacity is "
+                            + venue.getCapacity() + ". Existing seats: "
+                            + existingSeats + "."
+            );
+        }
+
         if (section.getName() == null || section.getName().isBlank()) {
             throw new IllegalArgumentException("Section name is required.");
         }

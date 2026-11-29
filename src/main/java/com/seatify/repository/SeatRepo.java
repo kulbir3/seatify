@@ -36,6 +36,8 @@ public interface SeatRepo extends JpaRepository<Seat, Long> {
     boolean existsBySection_IdAndRowNameAndSeatNumber(
             Long sectionId, String rowName, String seatNumber);
 
+    long countBySection_Venue_Id(Long venueId);
+
     boolean existsByIdAndSection_Id(Long seatId, Long sectionId);
 
 

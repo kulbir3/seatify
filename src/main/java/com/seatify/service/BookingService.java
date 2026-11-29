@@ -3,6 +3,8 @@ package com.seatify.service;
 import com.seatify.entity.*;
 import com.seatify.repository.*;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,7 +13,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.Set;
 
 @Service
 @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -73,6 +74,16 @@ public class BookingService {
         return bookingRepo.findByUser_IdOrderByBookingDateDesc(user.getId());
     }
 
+    public Page<Booking> getUserBookings(
+            String userEmail, Pageable pageable) {
+
+        User user = userRepo.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found!"));
+
+        return bookingRepo.findByUser_IdOrderByBookingDateDesc(
+                user.getId(), pageable);
+    }
+
     public Set<Long> getBookedSeatIds(Long eventId) {
         return bookingDetailRepo
                 .findByEvent_IdAndBooking_Status(
@@ -84,10 +95,33 @@ public class BookingService {
                 .collect(Collectors.toSet());
     }
 
+    public boolean canCancelBooking(Booking booking) {
+        if (booking == null
+                || booking.getStatus() != Booking.BookingStatus.CONFIRMED
+                || booking.getEvent() == null
+                || booking.getEvent().getEventDate() == null) {
+            return false;
+        }
+
+        LocalDate cancellationDeadline =
+                booking.getEvent().getEventDate().minusDays(2);
+
+        return LocalDate.now().isBefore(cancellationDeadline);
+    }
+
+    private void validateCancellationDeadline(Booking booking) {
+        if (!canCancelBooking(booking)) {
+            throw new IllegalStateException(
+                    "Cancellation is allowed only before 2 days of the event."
+            );
+        }
+    }
+
     public Booking createBooking(
             Long eventId,
             List<Long> seatIds,
             String userEmail) {
+
         if (seatIds == null || seatIds.isEmpty()) {
             throw new RuntimeException("Please select at least one seat.");
         }
@@ -145,7 +179,6 @@ public class BookingService {
             total = total.add(seat.getPrice());
         }
 
-
         Booking booking = new Booking();
         booking.setUser(user);
         booking.setEvent(event);
@@ -168,23 +201,22 @@ public class BookingService {
         return booking;
     }
 
-    @Transactional
     public void cancelBooking(Long bookingId, String userEmail) {
 
         Booking booking = getBookingForUser(bookingId, userEmail);
 
         if (booking.getStatus() != Booking.BookingStatus.CONFIRMED) {
             throw new IllegalStateException(
-                    "Only confirmed bookings can be cancelled."
-            );
+                    "Only confirmed bookings can be cancelled.");
         }
+
+        validateCancellationDeadline(booking);
 
         booking.setStatus(Booking.BookingStatus.CANCELLED);
 
         bookingRepo.save(booking);
     }
 
-    @Transactional
     public void cancelSeat(
             Long bookingId,
             Long detailId,
@@ -194,9 +226,10 @@ public class BookingService {
 
         if (booking.getStatus() != Booking.BookingStatus.CONFIRMED) {
             throw new IllegalStateException(
-                    "This booking is not confirmed."
-            );
+                    "This booking is not confirmed.");
         }
+
+        validateCancellationDeadline(booking);
 
         BookingDetail detail = bookingDetailRepo
                 .findByIdAndBooking_Id(detailId, bookingId)
@@ -204,7 +237,6 @@ public class BookingService {
                         new RuntimeException("Seat not found in this booking.")
                 );
 
-        // Remove the seat from the booking.
         booking.setTotalAmount(
                 booking.getTotalAmount().subtract(detail.getPrice())
         );
@@ -212,7 +244,6 @@ public class BookingService {
         bookingDetailRepo.delete(detail);
         bookingDetailRepo.flush();
 
-        // If no seats remain, cancel the entire booking.
         List<BookingDetail> remainingDetails =
                 bookingDetailRepo.findByBooking_Id(bookingId);
 
